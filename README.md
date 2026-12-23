@@ -53,7 +53,7 @@ sudo chroot build/rhel9-rootfs /bin/bash
 Type `exit` to leave. A basic shell does not need bind mounts. `chroot` shares
 the host kernel and is not a security boundary.
 
-## GitLab CI
+## GitHub Actions
 
-The pipeline can be started from the GitLab UI. It uses a Shell runner tagged
-`mylinuxrunner` and builds the rootfs and image in sequence.
+The pipeline can be started from the GitHub Actions Workflow. It uses a Shell runner tagged
+self-hosted, Linux and X64 and builds the rootfs and image in sequence.
