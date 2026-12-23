@@ -52,5 +52,7 @@ jobs:
           sudo -n bash scripts/02-create-rootfs.sh
 
       - name: Build container
+        env:
+          GITHUB_SHA: ${{ github.sha }}
         run: |
           sudo -n bash scripts/03-build-container.sh

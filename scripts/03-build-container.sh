@@ -36,3 +36,4 @@ echo "Image build completed successfully!"
 
 podman image inspect "$IMAGE_NAME" >/dev/null
 podman images "$IMAGE_NAME"
+
