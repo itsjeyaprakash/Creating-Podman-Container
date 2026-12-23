@@ -1,8 +1,10 @@
 # Create a RHEL 9 Container Image
 
-Build a Linux container image from a RHEL 9 root filesystem without pulling a
-base image from Docker Hub or another container registry. DNF gets the RPM
-packages from repositories configured on the Linux build host.
+Automated RHEL 9 root filesystem generation and custom Podman container image creation using shell scripts and GitHub Actions.
+
+The project uses a self-hosted RHEL 9 runner to validate prerequisites, install required packages, generate a minimal RHEL 9 root filesystem, package it as a TAR archive, and build a custom container image.
+
+Container images are tagged using the first 7 characters of the Git commit SHA for version tracking
 
 ## Requirements
 
