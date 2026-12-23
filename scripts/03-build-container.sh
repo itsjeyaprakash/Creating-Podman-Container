@@ -4,7 +4,7 @@ set -Eeuo pipefail
 WORKDIR="${GITHUB_WORKSPACE:-$(pwd)}"
 TAR_FILE="${ROOTFS_OUTPUT_DIR:-/home/actions-runner/rootfs-output}/rhel9-rootfs.tar"
 
-IMAGE_NAME="rhel9-custom:${GITHUB_SHA:0:7:-latest}"
+IMAGE_NAME="rhel9-custom:${GITHUB_SHA:0:7}"
 
 echo "Building RHEL 9 container image..."
 
