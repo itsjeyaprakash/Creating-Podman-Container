@@ -1,0 +1,56 @@
+name: Podman Container Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check_prerequisites:
+    name: Validate Prerequisites
+    runs-on: [self-hosted, Linux, mylinuxrunner]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Normalize shell scripts
+        run: |
+          sed -i 's/\r$//' scripts/*.sh
+
+      - name: Validate shell syntax
+        run: |
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Check prerequisites
+        run: |
+          sudo -n bash scripts/01-prerequest.sh
+
+      - name: Verify Podman
+        run: |
+          sudo -n podman info >/dev/null
+
+  build_container:
+    name: Build Podman Container
+    needs: check_prerequisites
+    runs-on: [self-hosted, Linux, mylinuxrunner]
+
+    concurrency:
+      group: persistent-rhel9-rootfs
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Normalize shell scripts
+        run: |
+          sed -i 's/\r$//' scripts/*.sh
+
+      - name: Create root filesystem
+        run: |
+          sudo -n bash scripts/02-create-rootfs.sh
+
+      - name: Build container
+        run: |
+          sudo -n bash scripts/03-build-container.sh
