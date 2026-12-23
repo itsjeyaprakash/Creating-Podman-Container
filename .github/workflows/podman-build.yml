@@ -33,7 +33,7 @@ jobs:
   build_container:
     name: Build Podman Container
     needs: check_prerequisites
-    runs-on: [self-hosted, Linux, mylinuxrunner]
+    runs-on: [self-hosted, Linux, X64]
 
     concurrency:
       group: persistent-rhel9-rootfs
