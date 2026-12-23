@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Normalize shell scripts
         run: |
@@ -41,7 +41,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Normalize shell scripts
         run: |
@@ -52,5 +52,9 @@ jobs:
           sudo -n bash scripts/02-create-rootfs.sh
 
       - name: Build container
+        env:
+          GITHUB_SHA: ${{ github.sha }}
         run: |
-          sudo -n bash scripts/03-build-container.sh
+          sudo -n env GITHUB_SHA="$GITHUB_SHA" bash scripts/03-build-container.sh
+
+
