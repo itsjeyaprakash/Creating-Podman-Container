@@ -1,0 +1,13 @@
+name: Manual Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Testing pipeline"
+      - run: cat /etc/*release
+      - run: free -h
+      - run : uname -a
