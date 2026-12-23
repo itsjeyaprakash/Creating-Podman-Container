@@ -1,14 +1,13 @@
 #!/bin/bash
 set -Eeuo pipefail
 
-WORKDIR="${CI_PROJECT_DIR:-$(pwd)}"
-TAR_FILE="${ROOTFS_OUTPUT_DIR:-/home/gitlab-runner/rootfs-output}/rhel9-rootfs.tar"
+WORKDIR="${GITHUB_WORKSPACE:-$(pwd)}"
+TAR_FILE="${ROOTFS_OUTPUT_DIR:-/home/actions-runner/rootfs-output}/rhel9-rootfs.tar"
 
-IMAGE_NAME="rhel9-custom:${CI_COMMIT_SHORT_SHA:-latest}"
+IMAGE_NAME="rhel9-custom:${GITHUB_SHA:0:7:-latest}"
 
 echo "Building RHEL 9 container image..."
 
-# Verify rootfs TAR exists
 if [[ ! -f "$TAR_FILE" ]]; then
     echo "ERROR: Rootfs TAR not found: $TAR_FILE"
     exit 1
@@ -37,4 +36,3 @@ echo "Image build completed successfully!"
 
 podman image inspect "$IMAGE_NAME" >/dev/null
 podman images "$IMAGE_NAME"
-
