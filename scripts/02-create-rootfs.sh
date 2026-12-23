@@ -1,14 +1,13 @@
 #!/bin/bash
 set -Eeuo pipefail
 
-# Container hostname
 CONTAINER_HOSTNAME="rhel9-rootfs"
 
-WORKDIR="${CI_PROJECT_DIR:-$(pwd)}"
+WORKDIR="${GITHUB_WORKSPACE:-$(pwd)}"
 ROOTFS="${WORKDIR}/build/rhel9-rootfs"
-OUTPUT_DIR="${ROOTFS_OUTPUT_DIR:-/home/gitlab-runner/rootfs-output}"
+OUTPUT_DIR="${ROOTFS_OUTPUT_DIR:-/home/actions-runner/rootfs-output}"
 OUTPUT="${OUTPUT_DIR}/rhel9-rootfs.tar"
-RUNNER_USER="${SUDO_USER:-gitlab-runner}"
+RUNNER_USER="${SUDO_USER:-actions-runner}"
 RUNNER_GROUP="$(id -gn "$RUNNER_USER")"
 
 echo "Preparing RHEL 9 root filesystem..."
@@ -38,7 +37,6 @@ trap cleanup EXIT
 rm -rf "$ROOTFS"
 mkdir -p "$ROOTFS"
 
-# Install packages inside rootfs
 dnf --installroot="$ROOTFS" \
     --releasever=9 \
     --setopt=install_weak_deps=False \
@@ -102,22 +100,17 @@ fi
 
 echo "Configuring container hostname..."
 
-# Create hostname file
 echo "$CONTAINER_HOSTNAME" > "$ROOTFS/etc/hostname"
 
 echo "Configuring Bash prompt..."
 
-# Configure root user's Bash prompt
 cat > "$ROOTFS/root/.bashrc" <<'EOF'
-# Custom RHEL 9 container prompt
 export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]# '
 EOF
 
-# Configure default prompt for login shells of other users
 mkdir -p "$ROOTFS/etc/profile.d"
 
 cat > "$ROOTFS/etc/profile.d/custom-prompt.sh" <<'EOF'
-# Custom RHEL 9 container prompt
 if [ -n "$BASH_VERSION" ]; then
     export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]# '
 fi
@@ -160,7 +153,6 @@ tar --numeric-owner -C "$ROOTFS" -cpf "$TEMP_OUTPUT" .
 chown "$RUNNER_USER:$RUNNER_GROUP" "$TEMP_OUTPUT"
 chmod 0640 "$TEMP_OUTPUT"
 
-# Replace the previous archive only after the new archive is complete.
 mv -f -- "$TEMP_OUTPUT" "$OUTPUT"
 TEMP_OUTPUT=""
 
